@@ -48,7 +48,7 @@ export function SidebarNav({ lessons }: Props) {
 
   return (
     <aside
-      className="fixed right-0 top-0 h-full z-50 flex flex-col"
+      className="hidden md:flex fixed right-0 top-0 h-full z-50 flex-col"
       style={{
         width: "clamp(44px, 4vw, 60px)",
         backgroundColor: "var(--sf-sidebar-bg, #d6d2cc)",

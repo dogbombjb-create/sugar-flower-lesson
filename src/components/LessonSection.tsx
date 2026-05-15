@@ -69,7 +69,7 @@ export function LessonSection({ lesson, index }: Props) {
             isEven ? "md:border-r" : "md:border-l md:order-3"
           }`}
         >
-          <div className="sticky top-0 p-8 md:p-10">
+          <div className="md:sticky top-0 p-5 md:p-10">
             {/* NO.X + タイトル */}
             <div className="mb-7">
               <p
@@ -179,7 +179,7 @@ export function LessonSection({ lesson, index }: Props) {
             isEven ? "md:border-l" : "md:border-r md:order-1"
           }`}
         >
-          <div className="sticky top-0 p-6">
+          <div className="md:sticky top-0 p-5 md:p-6">
             {/* タグ */}
             <p
               className="text-[8px] tracking-[0.28em] uppercase text-[#c8271b] mb-4"

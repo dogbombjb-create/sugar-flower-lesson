@@ -9,13 +9,14 @@ export function HeroSection() {
     const el = ref.current;
     if (!el) return;
 
-    // 写真アニメーション
+    // 写真アニメーション (data-rot属性で最終回転を保持)
     const photos = el.querySelectorAll<HTMLElement>(".sf-photo");
-    photos.forEach((p) => {
+    photos.forEach((p, i) => {
+      const rot = p.dataset.rot ?? "0";
       setTimeout(() => {
-        p.style.transform = "translate(0,0) rotate(0deg)";
+        p.style.transform = `translate(0,0) rotate(${rot}deg)`;
         p.style.opacity = "1";
-      }, 80);
+      }, 80 + i * 60);
     });
 
     // 文字アニメーション
@@ -67,6 +68,7 @@ export function HeroSection() {
       {/* 丸型写真 — 1 (左上) */}
       <div
         className="sf-photo absolute overflow-hidden rounded-full"
+        data-rot="-8"
         style={{
           width: "clamp(100px,11vw,160px)",
           height: "clamp(100px,11vw,160px)",
@@ -80,13 +82,14 @@ export function HeroSection() {
       >
         <div
           className="w-full h-full bg-cover bg-center scale-105"
-          style={{ backgroundImage: "url('/images/flower-lesson.jpg')" }}
+          style={{ backgroundImage: "url('/images/flower-lessons-hero.jpg')" }}
         />
       </div>
 
       {/* 丸型写真 — 2 (右上) */}
       <div
         className="sf-photo absolute overflow-hidden"
+        data-rot="6"
         style={{
           width: "clamp(80px,9vw,130px)",
           height: "clamp(110px,13vw,180px)",
@@ -101,13 +104,14 @@ export function HeroSection() {
       >
         <div
           className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/highend-wreath.jpg')" }}
+          style={{ backgroundImage: "url('/images/high-end-wreath-hero.jpg')" }}
         />
       </div>
 
       {/* 丸型写真 — 3 (右中) */}
       <div
         className="sf-photo absolute overflow-hidden rounded-full hidden md:block"
+        data-rot="4"
         style={{
           width: "clamp(140px,16vw,220px)",
           height: "clamp(140px,16vw,220px)",
@@ -121,13 +125,14 @@ export function HeroSection() {
       >
         <div
           className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/highend-flower.jpg')" }}
+          style={{ backgroundImage: "url('/images/high-end-flower-hero.jpg')" }}
         />
       </div>
 
       {/* 丸型写真 — 4 (左下) */}
       <div
         className="sf-photo absolute overflow-hidden rounded-[12%]"
+        data-rot="-5"
         style={{
           width: "clamp(100px,12vw,170px)",
           height: "clamp(100px,12vw,170px)",
@@ -141,13 +146,14 @@ export function HeroSection() {
       >
         <div
           className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/wedding-cake.jpg')" }}
+          style={{ backgroundImage: "url('/images/wedding-cake-hero.jpg')" }}
         />
       </div>
 
       {/* 丸型写真 — 5 (右下) */}
       <div
         className="sf-photo absolute overflow-hidden rounded-full hidden md:block"
+        data-rot="7"
         style={{
           width: "clamp(80px,9vw,128px)",
           height: "clamp(110px,13vw,175px)",
@@ -161,7 +167,7 @@ export function HeroSection() {
       >
         <div
           className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/sugar-cake.jpg')" }}
+          style={{ backgroundImage: "url('/images/sugar-cake-hero.jpg')" }}
         />
       </div>
 

@@ -1,18 +1,20 @@
 import { HeroSection } from "@/components/HeroSection";
 import { LessonSection } from "@/components/LessonSection";
 import { SidebarNav } from "@/components/SidebarNav";
+import { MobileNav } from "@/components/MobileNav";
 import { lessons } from "@/lib/lessons";
 
 export default function Home() {
   return (
     <>
-      {/* 右固定サイドバー */}
+      {/* 右固定サイドバー (PC) */}
       <SidebarNav lessons={lessons} />
+      {/* モバイル下部ナビ */}
+      <MobileNav lessons={lessons} />
 
-      {/* メインコンテンツ（サイドバー分だけ右マージン） */}
+      {/* メインコンテンツ（サイドバー分だけ右マージン、md以上のみ） */}
       <main
-        className="relative"
-        style={{ marginRight: "clamp(44px, 4vw, 60px)" }}
+        className="relative md:mr-[clamp(44px,4vw,60px)]"
       >
         {/* KV Hero */}
         <HeroSection />
