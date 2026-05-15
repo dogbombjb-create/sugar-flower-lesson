@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Noto_Serif_JP, Noto_Sans_JP } from "next/font/google";
+import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -41,7 +42,10 @@ export default function RootLayout({
       lang="ja"
       className={`${cormorant.variable} ${notoSerifJP.variable} ${notoSansJP.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <SiteHeader />
+        <div className="pt-12">{children}</div>
+      </body>
     </html>
   );
 }
