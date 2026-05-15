@@ -1,20 +1,34 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Noto_Serif_JP, Noto_Sans_JP } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const notoSerifJP = Noto_Serif_JP({
+  variable: "--font-serif-jp",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+});
+
+const notoSansJP = Noto_Sans_JP({
+  variable: "--font-sans-jp",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "Website Clone",
-  description: "Pixel-perfect website clone",
+  title: "シュガーフラワー講座 | Sugar Flower Lesson",
+  description: "一輪から始める、上品な花の手仕事。シュガーフラワー講座の全ラインナップ。",
+  openGraph: {
+    title: "シュガーフラワー講座",
+    description: "一輪から始める、上品な花の手仕事。",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -24,8 +38,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="ja"
+      className={`${cormorant.variable} ${notoSerifJP.variable} ${notoSansJP.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

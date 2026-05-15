@@ -49,8 +49,20 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* ── Sugar Flower × SHIPS editorial design tokens ── */
+  --sf-bg:           #f5f4f0;   /* オフホワイト/クリーム地 */
+  --sf-bg-grid:      #dddad4;   /* グリッド線色 */
+  --sf-text:         #1a1917;   /* チャコール本文 */
+  --sf-text-muted:   #6b6860;   /* サブテキスト */
+  --sf-accent:       #c8271b;   /* レッドアクセント */
+  --sf-gold:         #a8885a;   /* ゴールド（既存サイトから） */
+  --sf-sidebar-bg:   #d6d2cc;   /* サイドバー背景グレー */
+  --sf-border:       #c8c4be;   /* ボーダー */
+  --sf-white:        #ffffff;
+
+  /* shadcn token overrides */
+  --background: oklch(0.972 0.003 75);  /* --sf-bg相当 */
+  --foreground: oklch(0.145 0.008 55);  /* --sf-text相当 */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -123,8 +135,43 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-serif-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
+    background-color: var(--sf-bg);
+    color: var(--sf-text);
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-sans-jp), "Hiragino Sans", sans-serif;
+    scroll-behavior: smooth;
   }
+}
+
+/* ── Grid background pattern (SHIPS-style graph paper) ── */
+.bg-grid {
+  background-color: var(--sf-bg);
+  background-image:
+    linear-gradient(to right, var(--sf-bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--sf-bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -0.5px -0.5px;
+}
+
+/* ── Editorial heading font ── */
+.font-editorial {
+  font-family: var(--font-heading), "Cormorant Garamond", "Playfair Display", serif;
+}
+
+/* ── Scroll-driven fade-in animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1),
+              transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+.anim-fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
